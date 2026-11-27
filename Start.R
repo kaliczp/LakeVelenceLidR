@@ -5,7 +5,7 @@ traj <- read.table("Velence_261015_f1_trajectory.txt", head = TRUE)
 traj.sf <- st_as_sf(
     traj[,c("Time", "X", "Y", "Z")],
     coords = c("X", "Y"),
-    crs = 4237
+    crs = 23700
 )
 
 library(lidR)
