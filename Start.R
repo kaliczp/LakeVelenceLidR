@@ -7,6 +7,13 @@ traj.sf <- st_as_sf(
     coords = c("X", "Y"),
     crs = 23700
 )
+## Convert time to CEST
+## GPS week start
+gps_week_start <- as.POSIXct("2026-08-23 00:00:00", tz = "UTC")
+flight_start <- gps_week_start + (traj[1,"Time"] - 18) # 18 leap seconds
+flight_end <- gps_week_start + (traj[nrow(traj),"Time"] - 18) # 18 leap seconds
+flight_end - flight_start
+print(flight_start + 2*60*60, usetz = TRUE, tz = "CEST")
 
 library(lidR)
 ## Read catalog
